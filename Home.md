@@ -2,6 +2,7 @@
 
 ## Notes
 * Original code used a patch size of 256 pixels
+* All train/ground truth data is 1280w x 720h pixels
 * Model takes in the 3 frames to reconstruct 1 frame
 * Implementation takes 5 frames reduces to 3 frames and then to 1 frame
 * On an Nvidia RTX 2060 Super GPU with 8gb the largest batch size is 3 before running out of memory
