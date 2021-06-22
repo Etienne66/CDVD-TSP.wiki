@@ -19,3 +19,8 @@
   * [Research Paper](https://arxiv.org/pdf/1511.08861.pdf)
   * [Source Code](https://github.com/NVlabs/PL4NN)
   * [Supplementary Material](http://research.nvidia.com/publication/loss-functions-image-restoration-neural-networks)
+
+## To Do
+* If results are still insufficient will change the flow model. Looking at the following code
+  * [RAFT: Recurrent All Pairs Field Transforms for Optical Flow](https://github.com/princeton-vl/RAFT)
+  * [AutoFlow: Learning a Better Training Set for Optical Flow](https://autoflow-google.github.io/)
