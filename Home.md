@@ -1,0 +1,21 @@
+# Welcome to the CDVD-TSP wiki!
+
+## Notes
+* Original code used a patch size of 256 pixels
+* Model takes in the 3 frames to reconstruct 1 frame
+* Implementation takes 5 frames reduces to 3 frames and then to 1 frame
+* On an Nvidia RTX 2060 Super GPU with 8gb the largest batch size is 3 before running out of memory
+* Most researchers seem to have either Dual GPUs or a single GPU with a large amount of memory
+* Loss function is 1*L1+2*HEM
+
+## Currently testing
+* Changed to just use 3 frames to train/test the model. Can switch to 5 or 7 to evaluate after the model is trained.
+* Changed scheduler from `StepLR` to `OneCycleLR` and changed optimizer from `Adam` to `AdamW` to implement [Super-Convergence](https://towardsdatascience.com/super-convergence-with-just-pytorch-c223c0fc1e51)
+* Changed patch size to 720 pixels with a batch size of 1.
+  * This maxes out a Nvidia RTX 2060 Super GPU with 8gb
+  * I felt the patch size was so small that it could miss a lot of motion in frames because the location of the patch window is random.
+* Changed loss function to 0.84*(1 - MS-SSIM) + 0.16(L1)
+  * The research for "Loss Functions For Image Restoration With Neural Networks" indicates that this loss function gives results that are more visually appealing.
+  * [Research Paper](https://arxiv.org/pdf/1511.08861.pdf)
+  * [Source Code](https://github.com/NVlabs/PL4NN)
+  * [Supplementary Material](http://research.nvidia.com/publication/loss-functions-image-restoration-neural-networks)
