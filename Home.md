@@ -7,6 +7,7 @@
 * Implementation takes 5 frames reduces to 3 frames and then to 1 frame
 * On an Nvidia RTX 2060 Super GPU with 8gb the largest batch size is 3 before running out of memory
 * Most researchers seem to have either Dual GPUs or a single GPU with a large amount of memory
+* Training takes a lot more GPU memory than Testing due to [Autograd Mechanics](https://pytorch.org/docs/stable/notes/autograd.html)
 * Loss function is 1*L1+2*HEM
 
 ## Currently testing
@@ -20,6 +21,7 @@
   * [Research Paper](https://arxiv.org/pdf/1511.08861.pdf)
   * [Source Code](https://github.com/NVlabs/PL4NN)
   * [Supplementary Material](http://research.nvidia.com/publication/loss-functions-image-restoration-neural-networks)
+  * Used MM-SSIM function from [Fast and differentiable MS-SSIM and SSIM for pytorch. ](https://github.com/VainF/pytorch-msssim)
 
 ## To Do
 * If results are still insufficient will change the flow model. Looking at the following code
