@@ -13,7 +13,7 @@
 ## Currently testing
 * Changed to just use 3 frames to train/test the model. Can switch to 5 or 7 to evaluate after the model is trained.
 * Changed scheduler from `StepLR` to `OneCycleLR` and changed optimizer from `Adam` to `AdamW` to implement [Super-Convergence](https://towardsdatascience.com/super-convergence-with-just-pytorch-c223c0fc1e51)
-  * Went back to `StepLR` over 2 epochs it was staying constant with no improvement. I'm sure I probably just did something wrong.
+  * Went back to `StepLR` because during 2 epochs it was staying constant with no improvement. I'm sure I probably just did something wrong.
 * Changed patch size to 720 pixels with a batch size of 1.
   * This maxes out a Nvidia RTX 2060 Super GPU with 8gb
   * I felt the patch size was so small that it could miss a lot of motion in frames because the location of the patch window is random.
