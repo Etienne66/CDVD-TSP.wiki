@@ -29,6 +29,7 @@
   * [Supplementary Material](http://research.nvidia.com/publication/loss-functions-image-restoration-neural-networks)
   * Used MM-SSIM function from [Fast and differentiable MS-SSIM and SSIM for pytorch. ](https://github.com/VainF/pytorch-msssim)
 * Changed scheduler from `StepLR` to `OneCycleLR` and changed optimizer from `Adam` to `AdamW` to implement [Super-Convergence](https://towardsdatascience.com/super-convergence-with-just-pytorch-c223c0fc1e51)
+  * A better explanation of [The 1cycle policy](https://sgugger.github.io/the-1cycle-policy.html)
   * Implemented [PyTorch learning rate finder](https://github.com/davidtvs/pytorch-lr-finder)
     * For loss function `0.84*MSL+0.16*L1` the ranges is `min_lr = 6e-6` to `max_lr = 2.5e-5`
       * This is with 5 frames, batch size of 3, and patch size of 256
