@@ -9,15 +9,29 @@
   * Testing for DVD
     * 5 frames takes about 0:51:00 per epoch
     * 3 frames takes about 0:16:00 per epoch
+      * reduced time to 0:11:00 per epoch by setting `torch.backends.cudnn.benchmark = True`
   * Patch size 256 & 5 frames: maximum batch size is 3 (original settings)
     * Training for DVD takes about 1:10:00 per epoch
+    * Because of the reduced patch size of 256 the author used it leads to a large chance that a frame may not have any significant blur
+    * Tends to be large drops in PSNR & SSIM and large raises in loss even after several epochs
+      * At Epoch 49 during a `OneCycleLR` experiment the PSNR dropped lower than it was during Epoch 1
+    * `OneCycleLR` not possible due to these large fluctuations in PSNR, SSIM and the Loss functions.
   * Patch size 448 & 5 frames: maximum batch size is 1
   * Patch size 720 & 3 frames: maximum batch size is 1
+    * Training for DVD takes about 1:50:00 per epoch
 * Most researchers seem to have either Dual GPUs or a single GPU with a large amount of memory
 * Training takes a lot more GPU memory than Testing due to [Autograd Mechanics](https://pytorch.org/docs/stable/notes/autograd.html)
 * Testing is using a batch size of 1 and uses the full image size
   * Increasing batch size increases the amount of Shared GPU Memory used but does not seem to increase performance.
 * Loss function is `1*L1+2*HEM`
+* Both models are trained simultaneously
+  * flow_net
+    * a derivative of the pytorch-pwc
+    * Starts with the pretrained model `network-default.pytorch`
+  * recons_net
+    * takes 2 flows and 2 warped frames from flow_net to reconstruct the center frame
+* Model does not change size when the number of frames is changed
+  * This leads me to believe that during training an increased number of frames has no benefit
 
 ## Currently testing
 * Changed to just use 3 frames to train/test the model. Can switch to 5 or 7 to evaluate after the model is trained.
