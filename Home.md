@@ -31,9 +31,9 @@
 * Changed scheduler from `StepLR` to `OneCycleLR` and changed optimizer from `Adam` to `AdamW` to implement [Super-Convergence](https://towardsdatascience.com/super-convergence-with-just-pytorch-c223c0fc1e51)
   * A better explanation of [The 1cycle policy](https://sgugger.github.io/the-1cycle-policy.html)
   * Implemented [PyTorch learning rate finder](https://github.com/davidtvs/pytorch-lr-finder)
-    * For loss function `0.84*MSL+0.16*L1` the ranges is `min_lr = 6e-5` to `max_lr = 2.5e-4`
+    * For loss function `0.84*MSL+0.16*L1` the ranges is `min_lr = 6e-6` to `max_lr = 2.5e-5`
       * This is with 5 frames, batch size of 3, and patch size of 256
-    * For original loss function `1*L1+2*HEM` the ranges is `min_lr = 3e-5` to `max_lr = 8e-5`
+    * For original loss function `1*L1+2*HEM` the ranges is `min_lr = 3e-6` to `max_lr = 8e-6`
       * Original starting `lr = 1e-4` which is far above the range that is stable
 * Changed patch size to 720 pixels with a batch size of 1.
   * This maxes out a Nvidia RTX 2060 Super GPU with 8gb
