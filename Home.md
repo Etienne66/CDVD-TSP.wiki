@@ -17,8 +17,20 @@
       * At Epoch 49 during a `OneCycleLR` experiment the PSNR dropped lower than it was during Epoch 1
     * `OneCycleLR` not possible due to these large fluctuations in PSNR, SSIM and the Loss functions.
   * Patch size 448 & 5 frames: maximum batch size is 1
+    * Training for DVD takes about 3:10:00 per epoch
+    * **Currently testing for 150 epoch `OneCyleLr`**
   * Patch size 720 & 3 frames: maximum batch size is 1
     * Training for DVD takes about 1:50:00 per epoch
+    * Results after 100 epochs has AVG-PSNR=31.143, AVG-SSIM=0.9119
+    * Training to 150 epochs should get it closer or better than original paper
+    * Testing model at 5 frames(Stage 2) shows that results are not scalable... AVG-PSNR=28.035, AVG-SSIM=0.8757
+* Testing of CDVD_TSP_DVD_Convergent.pt model provided by author
+  * Authors test at 5 frames(Stage 2)... AVG-PSNR=32.295, AVG-SSIM=0.929
+  * Testing at 7 frames(Stage 3) shows... AVG-PSNR=31.426, AVG-SSIM=0.9219
+    * Paper shows model trained at Stage 3 with a AVG-PSNR=32.20, AVG-SSIM=0.9272
+  * Testing at 3 frames(Stage 1) shows... AVG-PSNR=31.513, AVG-SSIM=0.916
+    * Paper shows model trained at Stage 1 with a AVG-PSNR=31.59, AVG-SSIM=0.9161
+  * It appears that a model trained at Stage 2 can replicate the results for Stage 1 but the converse is not true.
 * Most researchers seem to have either Dual GPUs or a single GPU with a large amount of memory
 * Training takes a lot more GPU memory than Testing due to [Autograd Mechanics](https://pytorch.org/docs/stable/notes/autograd.html)
 * Testing is using a batch size of 1 and uses the full image size
