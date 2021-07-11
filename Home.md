@@ -8,6 +8,7 @@
 * On an Nvidia RTX 2060 Super GPU with 8gb
   * Testing for DVD
     * 5 frames takes about 0:51:00 per epoch
+      * reduced time to 0:41:00 per epoch by setting `torch.backends.cudnn.benchmark = True`
     * 3 frames takes about 0:16:00 per epoch
       * reduced time to 0:11:00 per epoch by setting `torch.backends.cudnn.benchmark = True`
   * Patch size 256 & 5 frames: maximum batch size is 3 (original settings)
