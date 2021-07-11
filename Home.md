@@ -47,7 +47,6 @@
   * This leads me to believe that during training an increased number of frames has no benefit
 
 ## Currently testing
-* Changed to just use 3 frames to train/test the model. Can switch to 5 or 7 to evaluate after the model is trained.
 * Changed loss function to `0.84*MSL + 0.16(L1)`
   * `MSL = (1 - MS-SSIM)` Needed so that it acts like a loss function
   * The research for "Loss Functions For Image Restoration With Neural Networks" indicates that this loss function gives results that are more visually appealing.
