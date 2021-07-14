@@ -25,6 +25,7 @@
     * Tends to be large drops in PSNR & SSIM and large raises in loss even after several epochs
       * At Epoch 49 during a `OneCycleLR` experiment the PSNR dropped lower than it was during Epoch 1
     * `OneCycleLR` not possible due to these large fluctuations in PSNR, SSIM and the Loss functions.
+    * Need to retest with loss from Stage 1 and Stage 2. This was with only loss from Stage 2.
   * Patch size 448 & 5 frames: maximum batch size is 1
     * Training for DVD takes about 3:10:00 per epoch
     * **Currently testing for 150 epoch `OneCyleLr`**
