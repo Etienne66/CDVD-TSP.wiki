@@ -5,6 +5,14 @@
 * All train/ground truth data is 1280w x 720h pixels
 * Model takes in 3 frames to reconstruct 1 center frame
 * Implementation takes 5 frames reduces to 3 frames and then to 1 frame
+* Original Loss Function was based on the 3 frames from Stage 1 and the 1 frame from Stage 2
+  * This weighted the training to favor gains in Stage 1
+  * Tested with only 1 frame from Stage 2 and it was obvious that the model improved faster with a loss from Stage 1 & 2
+  * Changed to only have one frame from stage 1 and stage 2
+  * If original Stage 3 training was done in a similar fashion then the loss was calculated by 5 frames from Stage 1, 3 frame Stage 2, and 1 from Stage 1.
+  * To me this would bias the training towards getting good results from Stage 1 and Stage 2 and mostly ignoring Stage 3.
+  * I believe this is the reason they did not see much gain from training for Stage 3.
+  * I will test this later but my system will take a long time to test a Stage 3 model.
 * On an Nvidia RTX 2060 Super GPU with 8gb
   * Testing for DVD
     * 5 frames takes about 0:51:00 per epoch
@@ -20,6 +28,7 @@
   * Patch size 448 & 5 frames: maximum batch size is 1
     * Training for DVD takes about 3:10:00 per epoch
     * **Currently testing for 150 epoch `OneCyleLr`**
+    * The larger patch size of 448 does improve faster than the patch size of 256
   * Patch size 720 & 3 frames: maximum batch size is 1
     * Training for DVD takes about 1:50:00 per epoch
     * Results after 100 epochs has AVG-PSNR=31.143, AVG-SSIM=0.9119
