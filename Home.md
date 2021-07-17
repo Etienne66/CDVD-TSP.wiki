@@ -7,22 +7,22 @@
 * Implementation takes 5 frames reduces to 3 frames and then to 1 frame
 * Original Loss Function was based on the 3 frames from Stage 1 and 1 frame from Stage 2
   * This weighted the training to favor gains in Stage 1
-  * Tested with only 1 frame from Stage 2 and it was obvious that the model improved faster with a loss from Stage 1 & 2
-  * Changed to only have one frame from stage 1 and stage 2. The same frame.
-    * This worked but was still unstable and gains (PSRN & SSIM) would drop suddenly and not recover very quickly as the epochs continued
-    * Found further research in forums indicating that multiple losses should have their backward loss propagation calculated separately with `retain_graph = True` for all but the last.<br/>
-      i.e.:
-      ```python
-      loss[Stage1].backward(retain_graph = True)
-      loss[Stage2].backward(retain_graph = True)
-      loss[Stage3].backward()
-      ```
-    * This results in 3 frames being used for Stage 1 calculations and 1 frame for Stage 2
-    * Early test results shows that the training is much more stable and similar to training for a Stage 1 model
+  * Tested with only 1 frame from Stage 2 for the loss calculation but it was obvious that the model improved faster with a frame from Stage 1 & 2
   * If original Stage 3 training was done in a similar fashion then the loss was calculated by 5 frames from Stage 1, 3 frames from Stage 2, and 1 from Stage 1.
     * To me this would bias the training towards getting good results from Stage 1 and Stage 2 and mostly ignoring Stage 3.
     * I believe this is the reason they did not see much gain from training for Stage 3.
-    * I will test this later but my system will take a long time to test a Stage 3 model.
+  * Changed to only have one frame from stage 1 and stage 2. The same frame.
+    * This worked but was still unstable and gains (PSNR & SSIM) would drop suddenly and not recover very quickly as the epochs continued
+  * Found further research in forums indicating that multiple losses should have their backward loss propagation calculated separately with `retain_graph = True` for all but the last.<br/>
+    i.e.:
+    ```python
+    loss[Stage1].backward(retain_graph = True)
+    loss[Stage2].backward(retain_graph = True)
+    loss[Stage3].backward()
+    ```
+    * For a 2 Stage model, this results in 3 frames being used for Stage 1 calculations and 1 frame for Stage 2 per iteration
+    * For a 3 Stage model, this results in 5 frames for Stage 1, 3 frames for Stage 2, and 1 frame from Stage 3 per iteration
+    * Early test results on a 2 Stage model shows that the training is much more stable and similar to training for a Stage 1 model
 * On an Nvidia RTX 2060 Super GPU with 8gb
   * Testing for DVD
     * 5 frames takes about 0:51:00 per epoch
