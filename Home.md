@@ -13,8 +13,9 @@
     * Found further research in forums indicating that multiple losses should have their backward loss propagation calculated separately with `retain_graph = True` for all but the last.<br/>
       i.e.:
       ```python
-      loss[1].backward(retain_graph = True)
-      loss[2].backward()
+      loss[Stage1].backward(retain_graph = True)
+      loss[Stage2].backward(retain_graph = True)
+      loss[Stage3].backward()
       ```
     * This results in 3 frames being used for Stage 1 calculations and 1 frame for Stage 2
     * Early test results shows that the training is much more stable and similar to training for a Stage 1 model
