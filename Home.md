@@ -9,6 +9,15 @@
   * This weighted the training to favor gains in Stage 1
   * Tested with only 1 frame from Stage 2 and it was obvious that the model improved faster with a loss from Stage 1 & 2
   * Changed to only have one frame from stage 1 and stage 2. The same frame.
+    * This worked but was still unstable and gains (PSRN & SSIM) would drop suddenly and not recover very quickly as the epochs continued
+    * Found further research in forums indicating that multiple losses should have their backward loss propagation calculated separately with `retain_graph = True` for all but the last.<br/>
+      i.e.:
+      ```python
+      loss[1].backward(retain_graph = True)
+      loss[2].backward()
+      ```
+    * This results in 3 frames being used for Stage 1 calculations and 1 frame for Stage 2
+    * Early test results shows that the training is much more stable and similar to training for a Stage 1 model
   * If original Stage 3 training was done in a similar fashion then the loss was calculated by 5 frames from Stage 1, 3 frames from Stage 2, and 1 from Stage 1.
     * To me this would bias the training towards getting good results from Stage 1 and Stage 2 and mostly ignoring Stage 3.
     * I believe this is the reason they did not see much gain from training for Stage 3.
@@ -27,8 +36,9 @@
     * `OneCycleLR` not possible due to these large fluctuations in PSNR, SSIM and the Loss functions.
     * Need to retest with loss from Stage 1 and Stage 2. This was with only loss from Stage 2.
   * Patch size 448 & 5 frames: maximum batch size is 1
-    * Training for DVD takes about 3:10:00 per epoch
     * **Currently testing for 150 epoch `OneCyleLr`**
+    * Training for DVD takes about 3:10:00 per epoch
+    * Training for DVD takes about 5:00:00 per epoch with separated Stage 1 & 2 backward loss propagation 
     * The larger patch size of 448 does improve faster than the patch size of 256
   * Patch size 720 & 3 frames: maximum batch size is 1
     * Training for DVD takes about 1:50:00 per epoch
