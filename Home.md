@@ -42,6 +42,7 @@
     * Training for DVD takes about 5:00:00 per epoch with separated Stage 1 & 2 backward loss propagation 
     * The larger patch size of 448 does improve faster than the patch size of 256
   * Patch size 720 & 3 frames: maximum batch size is 1
+    * This appears to be what the paper describes as training without cascading 
     * Training for DVD takes about 1:50:00 per epoch
     * Results after 100 epochs has AVG-PSNR=31.143, AVG-SSIM=0.9119
     * Training to 150 epochs should get it closer or better than original paper
@@ -52,6 +53,7 @@
     * Paper shows model trained at Stage 3 with a AVG-PSNR=32.20, AVG-SSIM=0.9272
   * Testing at 3 frames(Stage 1) shows... AVG-PSNR=31.513, AVG-SSIM=0.916
     * Paper shows model trained at Stage 1 with a AVG-PSNR=31.59, AVG-SSIM=0.9161
+    * This appears to be how the author obtained his Stage 1 results but with the CDVD_TSP_DVD_Paper.pt model
   * It appears that a model trained at Stage 2 can replicate the results for Stage 1 but the converse is not true.
 * Most researchers seem to have either Dual GPUs or a single GPU with a large amount of memory
 * Training takes a lot more GPU memory than Testing due to [Autograd Mechanics](https://pytorch.org/docs/stable/notes/autograd.html)
