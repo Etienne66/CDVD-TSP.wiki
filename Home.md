@@ -4,7 +4,7 @@
 * Original code used a patch size of 256 pixels
 * All train/ground truth data is 1280w x 720h pixels
 * Model takes in 3 frames to reconstruct 1 center frame
-* Implementation takes 5 frames reduces to 3 frames and then to 1 frame
+* Original implementation takes 5 frames reduces to 3 frames and then to 1 frame
 * Original Loss Function was based on the 3 frames from Stage 1 and 1 frame from Stage 2
   * This weighted the training to favor gains in Stage 1
   * Tested with only 1 frame from Stage 2 for the loss calculation but it was obvious that the model improved faster with a frame from Stage 1 & 2
@@ -60,6 +60,7 @@
 * Testing is using a batch size of 1 and uses the full image size
   * Increasing batch size increases the amount of Shared GPU Memory used but does not seem to increase performance.
 * Loss function is `1*L1+2*HEM`
+  * `HEM = L1(HEM_MASK)`
 * Both models are trained simultaneously
   * flow_net
     * a derivative of the pytorch-pwc
@@ -70,8 +71,14 @@
   * This leads me to believe that during training an increased number of frames has no benefit
 
 ## Currently testing
-* Changed loss function to `0.84*MSL + 0.16(L1)`
+* Changed loss function to `0.84*MSL + 0.16*L1 + 2*HML`
   * `MSL = (1 - MS-SSIM)` Needed so that it acts like a loss function
+  * `HML = 0.84*MSL(HEM_MASK) + 0.16*L1(HEM_MASK)`
+    * Created separate High Example Mining derivative function to be consistent with the new loss function
+    * I was doing most of my tests without HML and found that it greatly stabilizes the learning curve
+    * Not every frame has a significant blur. This is exacerbated by the fact that the patch size is only a small portion of the frame.
+    * Hard Example Mining is used to focus the training on the areas of interest in a frame by comparing the Ground Truth to the deblurred frame
+    * If the model has already done very well with the existing blur then the Hard Example Mining will focus on other areas
   * The research for "Loss Functions For Image Restoration With Neural Networks" indicates that this loss function gives results that are more visually appealing.
   * [Research Paper](https://arxiv.org/pdf/1511.08861.pdf)
   * [Source Code](https://github.com/NVlabs/PL4NN)
