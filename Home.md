@@ -58,7 +58,7 @@
   * Checkpointing allows for larger patch size with limited GPU memory
     * Large patch sizes are more stable during training but GPU memory limits the patch size
     * Separate backwards for each stage
-    * * **Currently testing a patch size of 512 on a Stage 3 model**
+    * **Currently testing a patch size of 512 on a Stage 3 model**
       * Waiting on first epoch to complete to see how stable the model is with the increased patch size but appears to be more stable so far.
       * With pre-trained model `CDVD_TSP_DVD_Convergent.pt`
       * Training with DVD/REDS/GOPRO datasets combined
